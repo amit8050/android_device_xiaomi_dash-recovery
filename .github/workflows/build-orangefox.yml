@@ -467,7 +467,7 @@ jobs:
           if [[ -n "$PLAT_REL" && -f "$PLAT_REL" ]]; then
           zstd -dc "$PLAT_REL" >/dev/null 2>&1 || ( "$MAGISKBOOT" decompress "$PLAT_REL" "$STAGE_DIR/plat.raw" && zstd -19 -q -f "$STAGE_DIR/plat.raw" -o "$PLAT_REL" && rm -f "$STAGE_DIR/plat.raw" ) 
           fi 
-          repack_vendor_boot "$MAGISKBOOT" vendor_boot.img "$STAGE_DIR/repacked.raw.img"
+          "$MAGISKBOOT" repack vendor_boot.img "$STAGE_DIR/repacked.raw.img"
           REPACK_SIZE="$(stat -c '%s' "$STAGE_DIR/repacked.raw.img")"
            echo "[dash14] repacked vendor_boot size: $REPACK_SIZE bytes"
           (( REPACK_SIZE <= 67108864 )) || {
