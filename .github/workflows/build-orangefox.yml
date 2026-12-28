@@ -470,7 +470,7 @@ jobs:
           zstd -dc "$PLAT_REL" >/dev/null 2>&1 || ( "$MAGISKBOOT" decompress "$PLAT_REL" "$STAGE_DIR/plat.raw" && zstd -19 -q -f "$STAGE_DIR/plat.raw" -o "$PLAT_REL" && rm -f "$STAGE_DIR/plat.raw" ) 
           fi
           REPACK_SIZE="$(stat -c '%s' "$STAGE_DIR/repacked.raw.img")"
-          echo "[dash14] repacked vendor_boot size: $REPACK_SIZE bytes"
+           echo "[dash14] repacked vendor_boot size: $REPACK_SIZE bytes"
           (( REPACK_SIZE <= 67108864 )) || {
             echo "Repacked vendor_boot exceeds 64 MiB partition limit: $REPACK_SIZE" >&2
             exit 9
