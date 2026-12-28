@@ -465,7 +465,7 @@ jobs:
           find . -type f ! -path './vendor_boot.img' ! -path "./$REC_REL" | sort | xargs sha256sum > "$STAGE_DIR/carrier.orig.sha"
 
           cp -f "$ZSTD_CPIO" "$REC_REL"
-          if [[ -n "$PLAT_REL" && -f "$PLAT_REL" ]]; then
+      
     if [[ -n "$PLAT_REL" && -f "$PLAT_REL" ]]; then
     zstd -dc "$PLAT_REL" >/dev/null 2>&1 || ( "$MAGISKBOOT" decompress "$PLAT_REL" "$STAGE_DIR/plat.raw" && zstd -19 -q -f "$STAGE_DIR/plat.raw" -o "$PLAT_REL" && rm -f "$STAGE_DIR/plat.raw" )
   fi
