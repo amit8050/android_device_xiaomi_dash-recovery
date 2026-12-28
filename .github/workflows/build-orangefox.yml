@@ -463,19 +463,17 @@ jobs:
 
           # Fingerprint every non-recovery carrier file before replacement
           find . -type f ! -path './vendor_boot.img' ! -path "./$REC_REL" | sort | xargs sha256sum > "$STAGE_DIR/carrier.orig.sha"
-
           cp -f "$ZSTD_CPIO" "$REC_REL"
-      
           if [[ -n "$PLAT_REL" && -f "$PLAT_REL" ]]; then
           zstd -dc "$PLAT_REL" >/dev/null 2>&1 || ( "$MAGISKBOOT" decompress "$PLAT_REL" "$STAGE_DIR/plat.raw" && zstd -19 -q -f "$STAGE_DIR/plat.raw" -o "$PLAT_REL" && rm -f "$STAGE_DIR/plat.raw" ) 
-          fi
+          fi 
+          repack_vendor_boot "$MAGISKBOOT" vendor_boot.img "$STAGE_DIR/repacked.raw.img"
           REPACK_SIZE="$(stat -c '%s' "$STAGE_DIR/repacked.raw.img")"
            echo "[dash14] repacked vendor_boot size: $REPACK_SIZE bytes"
           (( REPACK_SIZE <= 67108864 )) || {
             echo "Repacked vendor_boot exceeds 64 MiB partition limit: $REPACK_SIZE" >&2
             exit 9
           }
-
           # Compute exact page-aligned v4 payload size before refreshing AVB hash footer
           # vendor_boot_img_hdr_v4 offsets:
           #   0:magic(8) 8:hdr_ver(4) 12:page_size(4) 24:vendor_ramdisk_size(4)
